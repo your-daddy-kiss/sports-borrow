@@ -6,408 +6,600 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102b46">
 <title>Sports Borrow</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f1f5f9;color:#1e293b}
-header{background:linear-gradient(120deg,#102b46,#1e40af);color:white;padding:25px 20px}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  background:#f1f5f9;
+  color:#1e293b;
+}
+header{
+  background:linear-gradient(120deg,#102b46,#1e40af);
+  color:white;
+  padding:25px 20px;
+}
 .header-inner,.container{max-width:1150px;margin:auto}
 header h1{margin:0;font-size:27px}
 header p{color:#cbd5e1;margin-bottom:0}
 .container{padding:22px 16px}
-.connection{display:flex;align-items:center;gap:9px;background:white;padding:13px 16px;border-radius:12px;margin-bottom:18px;font-size:14px}
-.dot{width:10px;height:10px;border-radius:50%;background:#94a3b8;flex-shrink:0}
+.connection{
+  display:flex;align-items:center;gap:9px;
+  background:white;padding:13px 16px;
+  border-radius:12px;margin-bottom:18px;font-size:14px;
+}
+.dot{width:10px;height:10px;border-radius:50%;background:#94a3b8}
 .dot.online{background:#16a34a}
 .dot.offline{background:#dc2626}
-.error{display:none;background:#fee2e2;border:1px solid #fecaca;color:#991b1b;padding:16px;border-radius:12px;margin-bottom:18px;overflow-wrap:anywhere}
-.error-title{font-weight:bold;margin-bottom:8px}
-.error-detail{font-size:14px;white-space:pre-wrap}
-.error-hint{font-size:13px;margin-top:8px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
-.card{background:white;border-radius:14px;padding:19px;box-shadow:0 3px 12px #00000008}
+.error{
+  display:none;background:#fee2e2;border:1px solid #fecaca;
+  color:#991b1b;padding:16px;border-radius:12px;
+  margin-bottom:18px;overflow-wrap:anywhere;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;margin-bottom:22px;
+}
+.card,.section,.table-card{
+  background:white;border-radius:14px;
+  box-shadow:0 3px 12px #00000008;
+}
+.card{padding:19px}
 .card p{color:#64748b;margin:0;font-size:14px}
 .card h2{font-size:30px;margin:12px 0 0}
-.section{background:white;border-radius:14px;padding:20px;margin-bottom:20px;box-shadow:0 3px 12px #00000008}
+.section{padding:20px;margin-bottom:20px}
 .section h2{font-size:19px;margin:0 0 16px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.form-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+}
 .field{min-width:0}
-.field.full{grid-column:1/-1}
-label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
-input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;background:white;font-size:15px;color:#1e293b;min-width:0}
-input:focus,select:focus{outline:2px solid #93c5fd;border-color:#2563eb}
-button{border:0;background:#2563eb;color:white;padding:13px 18px;border-radius:9px;font-size:14px;cursor:pointer}
+label{
+  display:block;font-size:14px;font-weight:600;
+  margin-bottom:7px;
+}
+input,select{
+  width:100%;padding:13px;
+  border:1px solid #cbd5e1;border-radius:9px;
+  background:white;font-size:15px;color:#1e293b;
+}
+input:focus,select:focus{
+  outline:2px solid #93c5fd;border-color:#2563eb;
+}
+button{
+  border:0;background:#2563eb;color:white;
+  padding:13px 18px;border-radius:9px;
+  font-size:14px;cursor:pointer;
+}
 button:disabled{opacity:.5;cursor:wait}
 .submit-btn{width:100%;margin-top:16px}
+.note{color:#64748b;font-size:13px;line-height:1.6;margin-top:12px}
 .toolbar{display:flex;gap:10px;margin-bottom:15px}
 .search{flex:1;min-width:0}
-.table-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px #00000008}
+.table-card{overflow:hidden}
 .table-scroll{width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
-th,td{padding:14px 10px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:13px;overflow-wrap:anywhere}
+th,td{
+  padding:14px 10px;text-align:left;
+  border-bottom:1px solid #e2e8f0;
+  font-size:13px;overflow-wrap:anywhere;
+}
 th{background:#f8fafc;color:#64748b}
 th:nth-child(1){width:9%}
 th:nth-child(2){width:19%}
 th:nth-child(3){width:20%}
 th:nth-child(4){width:16%}
 th:nth-child(5){width:36%}
-.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;background:#fef3c7;color:#92400e}
+.status{
+  display:inline-block;padding:5px 9px;
+  border-radius:20px;font-size:12px;
+  background:#fef3c7;color:#92400e;
+}
 .status.borrowed{background:#dbeafe;color:#1d4ed8}
 .status.returned{background:#dcfce7;color:#15803d}
-.status.pending{background:#fef3c7;color:#92400e}
 .empty{text-align:center;padding:32px 10px;color:#64748b}
-.table-footer{padding:13px 17px;color:#64748b;font-size:13px;background:#f8fafc}
-.note{color:#64748b;font-size:13px;line-height:1.6;margin-top:12px}
+.table-footer{
+  padding:13px 17px;color:#64748b;
+  font-size:13px;background:#f8fafc;
+}
 .footer{text-align:center;padding:25px;color:#94a3b8;font-size:13px}
+
 @media(max-width:650px){
-header h1{font-size:23px}
-.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-.form-grid{grid-template-columns:1fr}
-.field.full{grid-column:auto}
-.toolbar{flex-wrap:wrap}
-.search{flex-basis:100%}
-table{min-width:520px}
+  header h1{font-size:23px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr}
+  .toolbar{flex-wrap:wrap}
+  .search{flex-basis:100%}
+  table{min-width:520px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="header-inner">
-<h1>🏅 Sports Borrow</h1>
-<p>ระบบจัดการยืม–คืนอุปกรณ์กีฬาออนไลน์</p>
-</div>
+  <div class="header-inner">
+    <h1>🏅 Sports Borrow</h1>
+    <p>ระบบจัดการยืม–คืนอุปกรณ์กีฬาออนไลน์</p>
+  </div>
 </header>
 
 <main class="container">
 
-<div class="connection">
-<span class="dot" id="connectionDot"></span>
-<span id="connectionText">กำลังเชื่อมต่อ Supabase...</span>
-</div>
+  <div class="connection">
+    <span class="dot" id="connectionDot"></span>
+    <span id="connectionText">กำลังเชื่อมต่อ Supabase...</span>
+  </div>
 
-<section class="error" id="errorBox">
-<div class="error-title">⚠ เกิดข้อผิดพลาด</div>
-<div class="error-detail" id="errorDetail"></div>
-<div class="error-hint" id="errorHint"></div>
-</section>
+  <section class="error" id="errorBox">
+    <strong>⚠ เกิดข้อผิดพลาด</strong>
+    <div id="errorDetail"></div>
+    <p id="errorHint"></p>
+  </section>
 
-<section class="stats">
-<div class="card"><p>รายการทั้งหมด</p><h2 id="total">-</h2></div>
-<div class="card"><p>กำลังยืม</p><h2 id="borrowed">-</h2></div>
-<div class="card"><p>คืนแล้ว</p><h2 id="returned">-</h2></div>
-</section>
+  <!-- สถิติ -->
+  <section class="stats">
+    <div class="card">
+      <p>รายการทั้งหมด</p>
+      <h2 id="total">-</h2>
+    </div>
+    <div class="card">
+      <p>กำลังยืม</p>
+      <h2 id="borrowed">-</h2>
+    </div>
+    <div class="card">
+      <p>คืนแล้ว</p>
+      <h2 id="returned">-</h2>
+    </div>
+  </section>
 
-<!-- ระบบลงทะเบียนผู้ยืมใหม่ -->
-<section class="section">
-<h2>👤 ลงทะเบียนผู้ยืมใหม่</h2>
-<form id="registerForm">
-<div class="form-grid">
-<div class="field">
-<label for="registerName">ชื่อผู้ยืม</label>
-<input id="registerName" type="text" maxlength="100" placeholder="กรอกชื่อและนามสกุล" required>
-</div>
-<div class="field">
-<label for="registerItem">อุปกรณ์ที่ต้องการยืม</label>
-<select id="registerItem" required>
-<option value="">-- เลือกอุปกรณ์ --</option>
-<option value="ฟุตบอล">ฟุตบอล</option>
-<option value="บาสเกตบอล">บาสเกตบอล</option>
-<option value="วอลเลย์บอล">วอลเลย์บอล</option>
-<option value="แบดมินตัน">แบดมินตัน</option>
-<option value="อื่น ๆ">อื่น ๆ</option>
-</select>
-</div>
-</div>
-<button type="submit" class="submit-btn" id="registerBtn">+ บันทึกผู้ยืมใหม่</button>
-<p id="registerMessage" class="note" aria-live="polite"></p>
-</form>
-</section>
+  <!-- ฟอร์มยืม -->
+  <section class="section">
+    <h2>🏀 ยืมอุปกรณ์</h2>
 
-<!-- ระบบส่งคำขอยืมเดิม -->
-<section class="section">
-<h2>📝 ส่งคำขอยืมอุปกรณ์ออนไลน์</h2>
-<form id="borrowForm">
-<div class="form-grid">
-<div class="field">
-<label for="borrower">ชื่อผู้ยืม</label>
-<input id="borrower" type="text" maxlength="100" placeholder="กรอกชื่อและนามสกุล" required>
-</div>
-<div class="field">
-<label for="item">อุปกรณ์ที่ต้องการยืม</label>
-<select id="item" required>
-<option value="">-- เลือกอุปกรณ์ --</option>
-<option value="Football">ฟุตบอล</option>
-<option value="Basketball">บาสเกตบอล</option>
-<option value="Volleyball">วอลเลย์บอล</option>
-<option value="Badminton">แบดมินตัน</option>
-<option value="Other">อื่น ๆ</option>
-</select>
-</div>
-<div class="field full" id="otherField" hidden>
-<label for="otherItem">ระบุอุปกรณ์อื่น ๆ</label>
-<input id="otherItem" type="text" maxlength="100" placeholder="ชื่ออุปกรณ์">
-</div>
-</div>
-<button type="submit" class="submit-btn" id="submitBtn">📩 ส่งคำขอยืมอุปกรณ์</button>
-<div class="note">สถานะเริ่มต้นเป็น Pending (รออนุมัติ)</div>
-</form>
-</section>
+    <form id="borrowForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="borrower">ชื่อผู้ยืม</label>
+          <input id="borrower" type="text"
+            maxlength="100" placeholder="กรอกชื่อและนามสกุล" required>
+        </div>
 
-<section class="toolbar">
-<div class="search">
-<input id="search" type="search" placeholder="🔍 ค้นหาอุปกรณ์หรือชื่อผู้ยืม..." oninput="renderTable()">
-</div>
-<button id="refreshBtn" onclick="loadData()">↻ โหลดข้อมูล</button>
-</section>
+        <div class="field">
+          <label for="item">อุปกรณ์ที่ต้องการยืม</label>
+          <select id="item" required>
+            <option value="">-- เลือกอุปกรณ์ --</option>
+            <option value="ฟุตบอล">ฟุตบอล</option>
+            <option value="บาสเกตบอล">บาสเกตบอล</option>
+            <option value="วอลเลย์บอล">วอลเลย์บอล</option>
+            <option value="แบดมินตัน">แบดมินตัน</option>
+            <option value="อื่น ๆ">อื่น ๆ</option>
+          </select>
+        </div>
+      </div>
 
-<section class="table-card">
-<div class="table-scroll">
-<table>
-<thead><tr><th>ID</th><th>Item</th><th>Borrower</th><th>Status</th><th>Created At</th></tr></thead>
-<tbody id="tableBody">
-<tr><td colspan="5" class="empty">กำลังโหลดข้อมูล...</td></tr>
-</tbody>
-</table>
-</div>
-<div class="table-footer" id="tableCount">กำลังโหลด...</div>
-</section>
+      <button type="submit" class="submit-btn" id="borrowBtn">
+        🏀 ยืนยันการยืมอุปกรณ์
+      </button>
+
+      <p class="note" id="borrowMessage">
+        เมื่อกดยืนยัน ระบบจะบันทึกการยืมทันที
+      </p>
+    </form>
+  </section>
+
+  <!-- ฟอร์มคืน -->
+  <section class="section">
+    <h2>↩️ คืนอุปกรณ์</h2>
+
+    <form id="returnForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="returnBorrower">ชื่อผู้ยืม</label>
+          <input id="returnBorrower" type="text"
+            maxlength="100" placeholder="กรอกชื่อและนามสกุล" required>
+        </div>
+
+        <div class="field">
+          <label for="returnItem">อุปกรณ์ที่ต้องการคืน</label>
+          <select id="returnItem" required>
+            <option value="">-- เลือกอุปกรณ์ --</option>
+            <option value="ฟุตบอล">ฟุตบอล</option>
+            <option value="บาสเกตบอล">บาสเกตบอล</option>
+            <option value="วอลเลย์บอล">วอลเลย์บอล</option>
+            <option value="แบดมินตัน">แบดมินตัน</option>
+            <option value="อื่น ๆ">อื่น ๆ</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="returnBtn">
+        ↩️ ยืนยันการคืนอุปกรณ์
+      </button>
+
+      <p class="note" id="returnMessage">
+        กรอกชื่อและเลือกอุปกรณ์ที่กำลังยืมอยู่
+      </p>
+    </form>
+  </section>
+
+  <!-- ตารางข้อมูล -->
+  <section class="toolbar">
+    <div class="search">
+      <input id="search" type="search"
+        placeholder="🔍 ค้นหาอุปกรณ์หรือชื่อผู้ยืม...">
+    </div>
+    <button id="refreshBtn">↻ โหลดข้อมูล</button>
+  </section>
+
+  <section class="table-card">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Item</th>
+            <th>Borrower</th>
+            <th>Status</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="5" class="empty">กำลังโหลดข้อมูล...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer" id="tableCount">กำลังโหลด...</div>
+  </section>
 
 </main>
 
-<footer class="footer">Sports Borrow Management System</footer>
+<footer class="footer">
+  Sports Borrow Management System
+</footer>
 
 <script>
-const SUPABASE_URL="https://psomeyqqjojwetqfkpzm.supabase.co";
-const SUPABASE_KEY="sb_publishable_o6fLdpRfTrtjH2QS065OXA_rT2Hb_Qe";
-const TABLE="borrow";
+const SUPABASE_URL = "https://psomeyqqjojwetqfkpzm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_o6fLdpRfTrtjH2QS065OXA_rT2Hb_Qe";
+const TABLE = "borrow";
 
-let records=[];
-let loading=false;
-let submitting=false;
-let registering=false;
+let records = [];
+let loading = false;
+let borrowing = false;
+let returning = false;
 
-function setConnection(status,message){
-const dot=document.getElementById("connectionDot");
-dot.className="dot";
-if(status==="online")dot.classList.add("online");
-if(status==="offline")dot.classList.add("offline");
-document.getElementById("connectionText").textContent=message;
+function apiHeaders(extra = {}){
+  return {
+    "apikey": SUPABASE_KEY,
+    "Accept": "application/json",
+    ...extra
+  };
 }
 
-function showError(message,hint=""){
-document.getElementById("errorBox").style.display="block";
-document.getElementById("errorDetail").textContent=message;
-document.getElementById("errorHint").textContent=hint;
+function setConnection(status,message){
+  const dot = document.getElementById("connectionDot");
+  dot.className = "dot";
+
+  if(status === "online") dot.classList.add("online");
+  if(status === "offline") dot.classList.add("offline");
+
+  document.getElementById("connectionText").textContent = message;
+}
+
+function showError(message,hint = ""){
+  document.getElementById("errorBox").style.display = "block";
+  document.getElementById("errorDetail").textContent = message;
+  document.getElementById("errorHint").textContent = hint;
 }
 
 function hideError(){
-document.getElementById("errorBox").style.display="none";
+  document.getElementById("errorBox").style.display = "none";
 }
 
-function apiHeaders(extra={}){
-return {"apikey":SUPABASE_KEY,"Accept":"application/json",...extra};
+async function readResponse(response){
+  const text = await response.text();
+  let data;
+
+  try{
+    data = text ? JSON.parse(text) : null;
+  }catch{
+    data = {message:text};
+  }
+
+  if(!response.ok){
+    throw new Error(
+      "HTTP " + response.status + ": " +
+      (data?.message || data?.details || text)
+    );
+  }
+
+  return data;
 }
 
 // โหลดข้อมูล
 async function loadData(){
-if(loading)return;
-loading=true;
-const button=document.getElementById("refreshBtn");
-const tbody=document.getElementById("tableBody");
-button.disabled=true;
-button.textContent="กำลังโหลด...";
-setConnection("loading","กำลังโหลดข้อมูล...");
-hideError();
+  if(loading) return;
 
-const url=SUPABASE_URL+"/rest/v1/"+TABLE+
-"?select=id,item,borrower,status,created_at&order=created_at.desc";
+  loading = true;
 
-try{
-const response=await fetch(url,{
-method:"GET",cache:"no-store",
-headers:apiHeaders()
+  const button = document.getElementById("refreshBtn");
+  button.disabled = true;
+  button.textContent = "กำลังโหลด...";
+
+  setConnection("loading","กำลังโหลดข้อมูล...");
+  hideError();
+
+  const url = SUPABASE_URL + "/rest/v1/" + TABLE +
+    "?select=id,item,borrower,status,created_at&order=created_at.desc";
+
+  try{
+    const response = await fetch(url,{
+      method:"GET",
+      cache:"no-store",
+      headers:apiHeaders()
+    });
+
+    const data = await readResponse(response);
+
+    if(!Array.isArray(data)){
+      throw new Error("รูปแบบข้อมูลไม่ถูกต้อง");
+    }
+
+    records = data;
+    updateStats();
+    renderTable();
+
+    setConnection("online","เชื่อมต่อสำเร็จ • " + records.length + " รายการ");
+
+  }catch(error){
+    showError(error.message,"ตรวจสอบ URL, API Key และสิทธิ์ SELECT ใน Supabase");
+    setConnection("offline","เชื่อมต่อไม่สำเร็จ");
+
+    document.getElementById("tableBody").innerHTML =
+      '<tr><td colspan="5" class="empty">ไม่สามารถโหลดข้อมูลได้</td></tr>';
+
+  }finally{
+    loading = false;
+    button.disabled = false;
+    button.textContent = "↻ โหลดข้อมูล";
+  }
+}
+
+// ยืมอุปกรณ์
+document.getElementById("borrowForm")
+.addEventListener("submit",async function(e){
+  e.preventDefault();
+
+  if(borrowing) return;
+
+  const borrower = document.getElementById("borrower").value.trim();
+  const item = document.getElementById("item").value;
+  const button = document.getElementById("borrowBtn");
+  const message = document.getElementById("borrowMessage");
+
+  if(!borrower || !item) return;
+
+  borrowing = true;
+  button.disabled = true;
+  button.textContent = "กำลังบันทึก...";
+  message.textContent = "";
+
+  try{
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/" + TABLE,
+      {
+        method:"POST",
+        headers:apiHeaders({
+          "Content-Type":"application/json",
+          "Prefer":"return=representation"
+        }),
+        body:JSON.stringify({
+          borrower:borrower,
+          item:item,
+          status:"borrowed"
+        })
+      }
+    );
+
+    await readResponse(response);
+
+    message.style.color = "#15803d";
+    message.textContent = "ยืมอุปกรณ์สำเร็จ!";
+    this.reset();
+
+    await loadData();
+
+  }catch(error){
+    message.style.color = "#dc2626";
+    message.textContent = "ยืมไม่สำเร็จ: " + error.message;
+
+  }finally{
+    borrowing = false;
+    button.disabled = false;
+    button.textContent = "🏀 ยืนยันการยืมอุปกรณ์";
+  }
 });
-const text=await response.text();
-let data;
-try{data=JSON.parse(text)}catch{throw new Error(text.slice(0,300))}
-if(!response.ok){
-const error=new Error("HTTP "+response.status+": "+(data.message||data.error||text));
-error.code=data.code;throw error;
-}
-if(!Array.isArray(data))throw new Error("รูปแบบข้อมูลไม่ถูกต้อง");
-records=data;
-updateStats();
-renderTable();
-setConnection("online","เชื่อมต่อสำเร็จ • "+records.length+" รายการ");
-}catch(error){
-console.error(error);
-showError(error.message,error.code==="42501"?"ตรวจสอบสิทธิ์ SELECT และ RLS Policy":"ตรวจสอบ URL, API Key และสิทธิ์ RLS");
-setConnection("offline","เชื่อมต่อไม่สำเร็จ");
-tbody.innerHTML='<tr><td colspan="5" class="empty">ไม่สามารถโหลดข้อมูลได้</td></tr>';
-}finally{
-loading=false;
-button.disabled=false;
-button.textContent="↻ โหลดข้อมูล";
-}
-}
 
-// เพิ่มผู้ยืมใหม่
-document.getElementById("registerForm").addEventListener("submit",async function(e){
-e.preventDefault();
-if(registering)return;
+// คืนอุปกรณ์
+document.getElementById("returnForm")
+.addEventListener("submit",async function(e){
+  e.preventDefault();
 
-const borrower=document.getElementById("registerName").value.trim();
-const item=document.getElementById("registerItem").value;
-const button=document.getElementById("registerBtn");
-const message=document.getElementById("registerMessage");
+  if(returning) return;
 
-if(!borrower||!item)return;
+  const borrower = document.getElementById("returnBorrower").value.trim();
+  const item = document.getElementById("returnItem").value;
+  const button = document.getElementById("returnBtn");
+  const message = document.getElementById("returnMessage");
 
-registering=true;
-button.disabled=true;
-button.textContent="กำลังบันทึก...";
-message.textContent="";
+  if(!borrower || !item) return;
 
-try{
-const response=await fetch(SUPABASE_URL+"/rest/v1/"+TABLE,{
-method:"POST",
-headers:apiHeaders({
-"Content-Type":"application/json",
-"Prefer":"return=representation"
-}),
-body:JSON.stringify({
-item:item,
-borrower:borrower,
-status:"borrowed"
-})
-});
+  if(!confirm("ยืนยันคืน " + item + " ใช่หรือไม่?")) return;
 
-const text=await response.text();
-let data;
-try{data=JSON.parse(text)}catch{data={message:text}}
+  returning = true;
+  button.disabled = true;
+  button.textContent = "กำลังบันทึกการคืน...";
+  message.textContent = "";
 
-if(!response.ok){
-throw new Error("HTTP "+response.status+": "+(data.message||data.details||text));
-}
+  try{
+    // ค้นหารายการที่กำลังยืมอยู่หนึ่งรายการ
+    const params = new URLSearchParams({
+      select:"id",
+      borrower:"eq." + borrower,
+      item:"eq." + item,
+      status:"eq.borrowed",
+      order:"created_at.asc",
+      limit:"1"
+    });
 
-message.style.color="#15803d";
-message.textContent="บันทึกผู้ยืมใหม่สำเร็จ!";
-this.reset();
-await loadData();
+    const findResponse = await fetch(
+      SUPABASE_URL + "/rest/v1/" + TABLE + "?" + params.toString(),
+      {
+        method:"GET",
+        headers:apiHeaders()
+      }
+    );
 
-}catch(error){
-message.style.color="#dc2626";
-message.textContent="บันทึกไม่สำเร็จ: "+error.message;
-}finally{
-registering=false;
-button.disabled=false;
-button.textContent="+ บันทึกผู้ยืมใหม่";
-}
-});
+    const matches = await readResponse(findResponse);
 
-// เลือกอุปกรณ์อื่น
-document.getElementById("item").addEventListener("change",function(){
-const isOther=this.value==="Other";
-document.getElementById("otherField").hidden=!isOther;
-document.getElementById("otherItem").required=isOther;
-});
+    if(!Array.isArray(matches) || matches.length === 0){
+      throw new Error("ไม่พบรายการยืมที่ตรงกับชื่อและอุปกรณ์นี้");
+    }
 
-// ส่งคำขอยืม
-document.getElementById("borrowForm").addEventListener("submit",async function(event){
-event.preventDefault();
-if(submitting)return;
+    const recordId = matches[0].id;
 
-const borrower=document.getElementById("borrower").value.trim();
-const selectedItem=document.getElementById("item").value;
-const otherItem=document.getElementById("otherItem").value.trim();
-const item=selectedItem==="Other"?otherItem:selectedItem;
-if(!borrower||!item)return;
+    // เปลี่ยนสถานะของรายการนั้นเป็น returned
+    const updateResponse = await fetch(
+      SUPABASE_URL + "/rest/v1/" + TABLE + "?id=eq." +
+      encodeURIComponent(recordId) + "&status=eq.borrowed",
+      {
+        method:"PATCH",
+        headers:apiHeaders({
+          "Content-Type":"application/json",
+          "Prefer":"return=representation"
+        }),
+        body:JSON.stringify({status:"returned"})
+      }
+    );
 
-submitting=true;
-const button=document.getElementById("submitBtn");
-button.disabled=true;
-button.textContent="กำลังส่งคำขอ...";
+    const updated = await readResponse(updateResponse);
 
-try{
-const response=await fetch(SUPABASE_URL+"/rest/v1/"+TABLE,{
-method:"POST",
-headers:apiHeaders({
-"Content-Type":"application/json",
-"Prefer":"return=representation"
-}),
-body:JSON.stringify({item:item,borrower:borrower,status:"Pending"})
-});
-const text=await response.text();
-let data;
-try{data=JSON.parse(text)}catch{data={message:text}}
-if(!response.ok)throw new Error("HTTP "+response.status+": "+(data.message||data.details||text));
+    if(!Array.isArray(updated) || updated.length === 0){
+      throw new Error("ไม่สามารถเปลี่ยนสถานะรายการได้ กรุณาลองใหม่");
+    }
 
-alert("ส่งคำขอยืมสำเร็จ! สถานะ: รออนุมัติ");
-this.reset();
-document.getElementById("otherField").hidden=true;
-document.getElementById("otherItem").required=false;
-await loadData();
-}catch(error){
-showError(error.message,"ตรวจสอบสิทธิ์ INSERT และ RLS Policy");
-alert("ส่งคำขอไม่สำเร็จ: "+error.message);
-}finally{
-submitting=false;
-button.disabled=false;
-button.textContent="📩 ส่งคำขอยืมอุปกรณ์";
-}
+    message.style.color = "#15803d";
+    message.textContent = "คืนอุปกรณ์สำเร็จแล้ว!";
+    this.reset();
+
+    await loadData();
+
+  }catch(error){
+    message.style.color = "#dc2626";
+    message.textContent = "คืนไม่สำเร็จ: " + error.message;
+
+  }finally{
+    returning = false;
+    button.disabled = false;
+    button.textContent = "↩️ ยืนยันการคืนอุปกรณ์";
+  }
 });
 
 // สถิติ
 function updateStats(){
-document.getElementById("total").textContent=records.length;
-document.getElementById("borrowed").textContent=records.filter(r=>String(r.status||"").toLowerCase()==="borrowed").length;
-document.getElementById("returned").textContent=records.filter(r=>String(r.status||"").toLowerCase()==="returned").length;
+  document.getElementById("total").textContent = records.length;
+
+  document.getElementById("borrowed").textContent =
+    records.filter(r => String(r.status).toLowerCase() === "borrowed").length;
+
+  document.getElementById("returned").textContent =
+    records.filter(r => String(r.status).toLowerCase() === "returned").length;
 }
 
-// ตาราง
+// ตารางข้อมูล
 function renderTable(){
-const tbody=document.getElementById("tableBody");
-const keyword=document.getElementById("search").value.toLowerCase().trim();
-const filtered=records.filter(row=>[row.id,row.item,row.borrower,row.status].some(v=>String(v??"").toLowerCase().includes(keyword)));
-tbody.innerHTML="";
+  const tbody = document.getElementById("tableBody");
+  const keyword = document.getElementById("search").value.toLowerCase().trim();
 
-if(filtered.length===0){
-tbody.innerHTML='<tr><td colspan="5" class="empty">ไม่พบข้อมูล</td></tr>';
-document.getElementById("tableCount").textContent="ไม่พบรายการที่ค้นหา";
-return;
-}
+  const filtered = records.filter(row =>
+    [row.id,row.item,row.borrower,row.status]
+    .some(v => String(v ?? "").toLowerCase().includes(keyword))
+  );
 
-filtered.forEach(row=>{
-const tr=document.createElement("tr");
-const values=[row.id,row.item,row.borrower,row.status,formatDate(row.created_at)];
-values.forEach((value,index)=>{
-const td=document.createElement("td");
-if(index===3){
-const span=document.createElement("span");
-const status=String(value??"").toLowerCase();
-span.className="status";
-if(status==="borrowed")span.classList.add("borrowed");
-if(status==="returned")span.classList.add("returned");
-if(status==="pending")span.classList.add("pending");
-span.textContent=value??"-";
-td.appendChild(span);
-}else{
-td.textContent=value??"-";
-}
-tr.appendChild(td);
-});
-tbody.appendChild(tr);
-});
-document.getElementById("tableCount").textContent="แสดง "+filtered.length+" จาก "+records.length+" รายการ";
+  tbody.innerHTML = "";
+
+  if(filtered.length === 0){
+    tbody.innerHTML =
+      '<tr><td colspan="5" class="empty">ไม่พบข้อมูล</td></tr>';
+
+    document.getElementById("tableCount").textContent =
+      "ไม่พบรายการที่ค้นหา";
+    return;
+  }
+
+  filtered.forEach(row => {
+    const tr = document.createElement("tr");
+
+    const values = [
+      row.id,
+      row.item,
+      row.borrower,
+      row.status,
+      formatDate(row.created_at)
+    ];
+
+    values.forEach((value,index) => {
+      const td = document.createElement("td");
+
+      if(index === 3){
+        const span = document.createElement("span");
+        const status = String(value ?? "").toLowerCase();
+
+        span.className = "status";
+
+        if(status === "borrowed") span.classList.add("borrowed");
+        if(status === "returned") span.classList.add("returned");
+
+        span.textContent = value ?? "-";
+        td.appendChild(span);
+      }else{
+        td.textContent = value ?? "-";
+      }
+
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById("tableCount").textContent =
+    "แสดง " + filtered.length + " จาก " + records.length + " รายการ";
 }
 
 function formatDate(value){
-if(!value)return "-";
-const date=new Date(value);
-if(isNaN(date.getTime()))return "-";
-return date.toLocaleString("th-TH",{dateStyle:"medium",timeStyle:"short"});
+  if(!value) return "-";
+
+  const date = new Date(value);
+
+  if(isNaN(date.getTime())) return "-";
+
+  return date.toLocaleString("th-TH",{
+    dateStyle:"medium",
+    timeStyle:"short"
+  });
 }
 
+// ปุ่มค้นหาและโหลดข้อมูล
+document.getElementById("search")
+.addEventListener("input",renderTable);
+
+document.getElementById("refreshBtn")
+.addEventListener("click",loadData);
+
+// เริ่มต้น
 loadData();
 </script>
+
 </body>
 </html>

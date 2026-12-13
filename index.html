@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Sports Borrow</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(120deg,#102b46,#1e40af);
+    color: white;
+    padding: 30px 22px;
+}
+
+.header-inner,
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+header p {
+    color: #cbd5e1;
+    margin-bottom: 0;
+}
+
+.container {
+    padding: 24px 18px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: white;
+    padding: 13px 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #94a3b8;
+    flex-shrink: 0;
+}
+
+.dot.online {
+    background: #16a34a;
+}
+
+.dot.offline {
+    background: #dc2626;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.card p {
+    color: #64748b;
+    margin: 0;
+    font-size: 14px;
+}
+
+.card h2 {
+    font-size: 32px;
+    margin: 12px 0 0;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.search {
+    flex: 1;
+    min-width: 0;
+}
+
+.search input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px;
+    background: white;
+}
+
+button {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.error {
+    display: none;
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    padding: 17px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
+
+.error-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.error-detail {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.error-hint {
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.table-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 15px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+th:nth-child(1) { width: 9%; }
+th:nth-child(2) { width: 19%; }
+th:nth-child(3) { width: 20%; }
+th:nth-child(4) { width: 16%; }
+th:nth-child(5) { width: 36%; }
+
+.status {
+    display: inline-block;
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status.borrowed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status.returned {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: #64748b;
+}
+
+.table-footer {
+    padding: 14px 18px;
+    color: #64748b;
+    font-size: 13px;
+    background: #f8fafc;
+}
+
+.footer {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+@media(max-width:650px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .search {
+        flex-basis: 100%;
+    }
+
+    table {
+        min-width: 520px;
+    }
+
+    th, td {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <h1>🏅 Sports Borrow</h1>
+        <p>ระบบจัดการยืม–คืนอุปกรณ์กีฬา</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <div class="connection">
+        <span class="dot" id="connectionDot"></span>
+        <span id="connectionText">กำลังเชื่อมต่อ Supabase...</span>
+    </div>
+
+    <section class="error" id="errorBox">
+        <div class="error-title">⚠ เกิดข้อผิดพลาด</div>
+        <div class="error-detail" id="errorDetail"></div>
+        <div class="error-hint" id="errorHint"></div>
+    </section>
+
+    <section class="stats">
+
+        <div class="card">
+            <p>รายการทั้งหมด</p>
+            <h2 id="total">-</h2>
+        </div>
+
+        <div class="card">
+            <p>กำลังยืม</p>
+            <h2 id="borrowed">-</h2>
+        </div>
+
+        <div class="card">
+            <p>คืนแล้ว</p>
+            <h2 id="returned">-</h2>
+        </div>
+
+    </section>
+
+    <section class="toolbar">
+
+        <div class="search">
+            <input
+                id="search"
+                type="search"
+                placeholder="🔍 ค้นหาอุปกรณ์หรือชื่อผู้ยืม..."
+                oninput="renderTable()"
+            >
+        </div>
+
+        <button id="refreshBtn" onclick="loadData()">
+            ↻ โหลดข้อมูล
+        </button>
+
+    </section>
+
+    <section class="table-card">
+
+        <div class="table-scroll">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Borrower</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="5" class="empty">
+                            กำลังโหลดข้อมูล...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="table-footer" id="tableCount">
+            กำลังโหลด...
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    Sports Borrow Management System
+</footer>
+
+<script>
+
+// ===================================
+// 1. SUPABASE SETTINGS
+// ===================================
+
+const SUPABASE_URL =
+"https://psomeyqqjojwetqfkpzm.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_o6fLdpRfTrtjH2QS065OXA_rT2Hb_Qe";
+
+const TABLE = "borrow";
+
+let records = [];
+let loading = false;
+
+
+// ===================================
+// 2. CONNECTION STATUS
+// ===================================
+
+function setConnection(status, message) {
+
+    const dot = document.getElementById("connectionDot");
+    const text = document.getElementById("connectionText");
+
+    dot.className = "dot";
+
+    if (status === "online") {
+        dot.classList.add("online");
+    }
+
+    if (status === "offline") {
+        dot.classList.add("offline");
+    }
+
+    text.textContent = message;
+}
+
+
+// ===================================
+// 3. ERROR HANDLER
+// ===================================
+
+function showError(message, hint = "") {
+
+    document.getElementById("errorBox").style.display = "block";
+
+    document.getElementById("errorDetail").textContent =
+        message;
+
+    document.getElementById("errorHint").textContent =
+        hint;
+
+    setConnection("offline", "ไม่สามารถเชื่อมต่อ Supabase ได้");
+}
+
+function hideError() {
+    document.getElementById("errorBox").style.display = "none";
+}
+
+
+// ===================================
+// 4. LOAD SUPABASE DATA
+// ===================================
+
+async function loadData() {
+
+    if (loading) return;
+
+    loading = true;
+
+    const button = document.getElementById("refreshBtn");
+    const tbody = document.getElementById("tableBody");
+
+    button.disabled = true;
+    button.textContent = "กำลังโหลด...";
+
+    hideError();
+
+    setConnection("loading", "กำลังโหลดข้อมูลจาก Supabase...");
+
+    tbody.innerHTML =
+        '<tr><td colspan="5" class="empty">กำลังโหลดข้อมูล...</td></tr>';
+
+    const url =
+        SUPABASE_URL +
+        "/rest/v1/" + TABLE +
+        "?select=id,item,borrower,status,created_at" +
+        "&order=created_at.desc";
+
+    const controller = new AbortController();
+
+    const timeout = setTimeout(() => {
+        controller.abort();
+    }, 15000);
+
+    try {
+
+        const response = await fetch(url, {
+            method: "GET",
+            mode: "cors",
+            cache: "no-store",
+            signal: controller.signal,
+            headers: {
+                "apikey": SUPABASE_KEY,
+                "Accept": "application/json"
+            }
+        });
+
+        const responseText = await response.text();
+
+        let data;
+
+        try {
+            data = JSON.parse(responseText);
+        } catch {
+            throw new Error(
+                "ไม่สามารถอ่านข้อมูล JSON ได้: " +
+                responseText.slice(0, 300)
+            );
+        }
+
+        if (!response.ok) {
+
+            const message =
+                data.message ||
+                data.error ||
+                responseText;
+
+            const error = new Error(
+                "HTTP " + response.status + ": " + message
+            );
+
+            error.code = data.code;
+            throw error;
+        }
+
+        if (!Array.isArray(data)) {
+            throw new Error("ข้อมูลที่ได้รับไม่ใช่รายการตาราง");
+        }
+
+        records = data;
+
+        updateStats();
+        renderTable();
+
+        setConnection(
+            "online",
+            "เชื่อมต่อ Supabase สำเร็จ • " +
+            records.length + " รายการ"
+        );
+
+    } catch (error) {
+
+        console.error("Supabase:", error);
+
+        let hint = "";
+
+        if (error.name === "AbortError") {
+
+            hint = "คำขอใช้เวลานานเกิน 15 วินาที กรุณาตรวจสอบอินเทอร์เน็ต";
+
+        } else if (error instanceof TypeError) {
+
+            hint = "อาจเกิดจากเครือข่าย, CORS, URL หรือการเชื่อมต่อถูกบล็อก";
+
+        } else if (error.code === "42501") {
+
+            hint = "ตรวจสอบ GRANT SELECT และ RLS Policy ของตาราง borrow";
+
+        } else if (error.code === "PGRST205" ||
+                   error.code === "42P01") {
+
+            hint = "ตรวจสอบชื่อตารางและ Schema public";
+
+        } else if (error.message.includes("401") ||
+                   error.message.includes("403")) {
+
+            hint = "ตรวจสอบ Publishable Key และสิทธิ์การอ่านข้อมูล";
+
+        } else {
+
+            hint = "กรุณาตรวจสอบการตั้งค่า Supabase และลองอีกครั้ง";
+        }
+
+        showError(error.message, hint);
+
+        tbody.innerHTML =
+            '<tr><td colspan="5" class="empty">ไม่สามารถโหลดข้อมูลได้</td></tr>';
+
+        document.getElementById("total").textContent = "-";
+        document.getElementById("borrowed").textContent = "-";
+        document.getElementById("returned").textContent = "-";
+        document.getElementById("tableCount").textContent =
+            "โหลดข้อมูลไม่สำเร็จ";
+
+    } finally {
+
+        clearTimeout(timeout);
+
+        loading = false;
+        button.disabled = false;
+        button.textContent = "↻ โหลดข้อมูล";
+    }
+}
+
+
+// ===================================
+// 5. STATISTICS
+// ===================================
+
+function updateStats() {
+
+    const borrowed = records.filter(row =>
+        String(row.status || "").toLowerCase() === "borrowed"
+    ).length;
+
+    const returned = records.filter(row =>
+        String(row.status || "").toLowerCase() === "returned"
+    ).length;
+
+    document.getElementById("total").textContent =
+        records.length;
+
+    document.getElementById("borrowed").textContent =
+        borrowed;
+
+    document.getElementById("returned").textContent =
+        returned;
+}
+
+
+// ===================================
+// 6. RENDER TABLE
+// ===================================
+
+function renderTable() {
+
+    const tbody = document.getElementById("tableBody");
+
+    const keyword = document
+        .getElementById("search")
+        .value.toLowerCase().trim();
+
+    const filtered = records.filter(row => {
+
+        return [
+            row.id,
+            row.item,
+            row.borrower,
+            row.status
+        ].some(value =>
+            String(value ?? "")
+                .toLowerCase()
+                .includes(keyword)
+        );
+
+    });
+
+    tbody.innerHTML = "";
+
+    if (filtered.length === 0) {
+
+        tbody.innerHTML =
+            '<tr><td colspan="5" class="empty">ไม่พบข้อมูล</td></tr>';
+
+        document.getElementById("tableCount").textContent =
+            "ไม่พบรายการที่ค้นหา";
+
+        return;
+    }
+
+    filtered.forEach(row => {
+
+        const tr = document.createElement("tr");
+
+        const values = [
+            row.id,
+            row.item,
+            row.borrower,
+            row.status,
+            formatDate(row.created_at)
+        ];
+
+        values.forEach((value, index) => {
+
+            const td = document.createElement("td");
+
+            if (index === 3) {
+
+                const span = document.createElement("span");
+
+                const status =
+                    String(value ?? "").toLowerCase();
+
+                span.className = "status";
+
+                if (status === "borrowed") {
+                    span.classList.add("borrowed");
+                } else if (status === "returned") {
+                    span.classList.add("returned");
+                }
+
+                span.textContent = value ?? "-";
+
+                td.appendChild(span);
+
+            } else {
+
+                td.textContent = value ?? "-";
+
+            }
+
+            tr.appendChild(td);
+
+        });
+
+        tbody.appendChild(tr);
+
+    });
+
+    document.getElementById("tableCount").textContent =
+        "แสดง " + filtered.length +
+        " จาก " + records.length + " รายการ";
+}
+
+
+// ===================================
+// 7. DATE FORMAT
+// ===================================
+
+function formatDate(value) {
+
+    if (!value) return "-";
+
+    const date = new Date(value);
+
+    if (isNaN(date.getTime())) return "-";
+
+    return date.toLocaleString("th-TH", {
+        dateStyle: "medium",
+        timeStyle: "short"
+    });
+}
+
+
+// ===================================
+// 8. START APPLICATION
+// ===================================
+
+loadData();
+
+</script>
+
+</body>
+</html>
